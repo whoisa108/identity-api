@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: identity-management-api
+
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/identity_db
+      # 如果有帳密：
+      # uri: mongodb://username:password@localhost:27017/identity_db
+
+springdoc:
+  api-docs:
+    enabled: true # 預設的
+    path: /api-docs # API 文件的路徑，預設的
+  swagger-ui:
+    enabled: true # 預設的
+    path: /swagger-ui.html # Swagger UI 界面的路徑，預設的
+
+# 分頁預設值
+app:
+  pagination:
+    default-page: 0
+    default-size: 10
+    max-size: 100
+
+logging:
+  level:
+    org.springframework.data.mongodb: DEBUG   # 顯示 MongoDB 查詢語句，學習時有用
